@@ -1,11 +1,398 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        {% block title %}
+        DRIS
+        {% endblock %}
+
+    </title>
+
+    <!-- FONTES -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+
+
+    <!-- CSS GLOBAL -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+        'static',
+        filename='css/variables.css'
+    ) }}">
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+        'static',
+        filename='css/base.css'
+    ) }}">
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+        'static',
+        filename='css/components.css'
+    ) }}">
+
+
+    <!-- CSS ESPECÍFICO -->
+
+    {% block extra_css %}
+    {% endblock %}
+
 </head>
+
+
 <body>
-    
+
+
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <nav class="navbar">
+
+        <div class="nav-left">
+
+            <a
+                href="/"
+                class="nav-logo">
+
+                ◉ DRIS
+
+            </a>
+
+        </div>
+
+
+
+        {% if current_user.is_authenticated %}
+
+        <div class="nav-center">
+
+            <!-- ADMIN BÁSICO -->
+
+            {% if current_user.nivel==1 %}
+
+            <a
+                href="{{url_for(
+                'admin.dashboard'
+            )}}">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_pacientes'
+            )}}">
+
+                Pacientes
+
+            </a>
+
+            {% endif %}
+
+
+
+            <!-- MÉDICO -->
+
+            {% if current_user.nivel==2 %}
+
+            <a
+                href="{{url_for(
+                'medico.dashboard'
+            )}}">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'medico.buscar_paciente'
+            )}}">
+
+                Buscar Paciente
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'medico.upload_exame'
+            )}}">
+
+                Novo Exame
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'medico.historico'
+            )}}">
+
+                Histórico
+
+            </a>
+
+            {% endif %}
+
+
+
+            <!-- ADMIN MASTER -->
+
+            {% if current_user.nivel==3 %}
+
+            <a
+                href="{{url_for(
+                'admin.dashboard'
+            )}}">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_pacientes'
+            )}}">
+
+                Pacientes
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_medicos'
+            )}}">
+
+                Médicos
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_usuarios'
+            )}}">
+
+                Usuários
+
+            </a>
+
+            {% endif %}
+
+
+
+            <!-- SUPER ADMIN -->
+
+            {% if current_user.nivel==4 %}
+
+            <a
+                href="{{url_for(
+                'admin.dashboard'
+            )}}">
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_pacientes'
+            )}}">
+
+                Pacientes
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_medicos'
+            )}}">
+
+                Médicos
+
+            </a>
+
+
+            <a
+                href="{{url_for(
+                'admin.listar_usuarios'
+            )}}">
+
+                Usuários
+
+            </a>
+
+
+            <a
+                href="#">
+
+                IA
+
+            </a>
+
+
+            <a
+                href="#">
+
+                Configurações
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <div class="nav-right">
+
+            <div class="user-info">
+
+                <span>
+
+                    {{current_user.nome}}
+
+                </span>
+
+            </div>
+
+
+            <a
+                href="{{url_for(
+                'auth.logout'
+            )}}"
+
+                class="btn-nav">
+
+                Sair
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+    </nav>
+
+
+
+    <!-- ========================= -->
+    <!-- MENSAGENS -->
+    <!-- ========================= -->
+
+
+    <main class="container">
+
+
+        {% with messages =
+        get_flashed_messages(
+        with_categories=true
+        )
+        %}
+
+        {% if messages %}
+
+        <div class="flash-container">
+
+            {% for category,message in messages %}
+
+            <div class="flash flash-{{category}}">
+
+                {{message}}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        {% endwith %}
+
+
+
+        <!-- CONTEÚDO DAS PÁGINAS -->
+
+
+        {% block content %}
+
+        {% endblock %}
+
+
+
+    </main>
+
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <p>
+
+                DRIS © {{current_year}}
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ========================= -->
+    <!-- JS GLOBAL -->
+    <!-- ========================= -->
+
+
+    <script
+        src="{{url_for(
+        'static',
+        filename='js/script.js'
+    )}}">
+    </script>
+
+
+    <!-- JS ESPECÍFICO -->
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+
 </body>
+
 </html>
