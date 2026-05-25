@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Login — DRIS
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link
+rel="stylesheet"
+
+href="{{ url_for(
+'static',
+filename='css/login.css'
+) }}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="login-wrapper">
+
+    <div class="login-box">
+
+
+        <!-- LOGO / CABEÇALHO -->
+
+        <div class="login-header">
+
+            <div class="login-icon">
+
+                ◉
+
+            </div>
+
+
+            <h1 class="login-title">
+
+                DRIS
+
+            </h1>
+
+
+            <p class="login-subtitle">
+
+                Sistema Inteligente de
+                Retinopatia Diabética
+
+            </p>
+
+        </div>
+
+
+
+        <!-- CARD LOGIN -->
+
+        <div class="card login-card">
+
+            <h2 class="card-title">
+
+                Acesso ao Sistema
+
+            </h2>
+
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+
+                <!-- EMAIL -->
+
+
+                <div class="form-group">
+
+                    {{ form.email.label }}
+
+                    {{ form.email(
+
+                        class="form-control",
+
+                        placeholder="Digite seu email"
+
+                    ) }}
+
+                </div>
+
+
+
+                <!-- SENHA -->
+
+
+                <div class="form-group">
+
+                    {{ form.senha.label }}
+
+                    {{ form.senha(
+
+                        class="form-control",
+
+                        placeholder="Digite sua senha"
+
+                    ) }}
+
+                </div>
+
+
+
+                <div class="button-area">
+
+                    {{ form.submit(
+
+                        class="btn btn-primary btn-full"
+
+                    ) }}
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+
+        <!-- AVISOS -->
+
+
+        <div class="login-info">
+
+            <p>
+
+                Usuários são criados pelo
+                administrador do sistema.
+
+            </p>
+
+            <p>
+
+                No primeiro acesso será
+                necessário alterar a senha.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- VERSÃO -->
+
+
+        <div class="login-footer">
+
+            DRIS v1.0
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    ()=>{
+
+        const emailInput=
+
+        document.querySelector(
+
+            "input[type=email]"
+        );
+
+        if(emailInput){
+
+            emailInput.focus();
+        }
+
+    }
+
+)
+
+</script>
+
+{% endblock %}
