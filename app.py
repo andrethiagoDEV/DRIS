@@ -6,10 +6,12 @@ from medico.routes import medico_bp
 from paciente.routes import paciente_bp
 
 
-app=Flask(__name__)
+app = Flask(__name__)
+
+app.config["SECRET_KEY"] = "dris123"
 
 
-app.config["SECRET_KEY"] = "dris_sistema"
+# Registrar Blueprints
 
 app.register_blueprint(
     auth_bp

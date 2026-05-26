@@ -1,0 +1,464 @@
+/* =========================================
+   PAINEL MÉDICO
+========================================= */
+
+.medico-dashboard{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:2rem;
+
+}
+
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.medico-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:1rem;
+
+}
+
+
+.medico-title{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+
+.medico-subtitle{
+
+    color:#6b7280;
+
+    margin-top:.4rem;
+
+}
+
+
+
+/* =========================================
+   BUSCAR PACIENTE
+========================================= */
+
+.search-patient{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:1.5rem;
+
+    box-shadow:
+    0 5px 25px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+.search-form{
+
+    display:flex;
+
+    gap:1rem;
+
+}
+
+
+.search-form input{
+
+    flex:1;
+
+}
+
+
+
+/* =========================================
+   CARD PACIENTE
+========================================= */
+
+.patient-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:1.5rem;
+
+    background:white;
+
+    padding:1.5rem;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 5px 25px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+.patient-avatar{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:#dbeafe;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:1.8rem;
+
+}
+
+
+.patient-info h3{
+
+    margin-bottom:.5rem;
+
+}
+
+
+.patient-info p{
+
+    color:#6b7280;
+
+}
+
+
+
+/* =========================================
+   UPLOAD EXAME
+========================================= */
+
+.upload-exam{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:2rem;
+
+    text-align:center;
+
+    box-shadow:
+    0 5px 25px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+.exam-drop{
+
+    border:
+    2px dashed
+    #d1d5db;
+
+    border-radius:20px;
+
+    padding:3rem;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+
+.exam-drop:hover{
+
+    border-color:#2563eb;
+
+}
+
+
+.exam-icon{
+
+    font-size:3rem;
+
+    margin-bottom:1rem;
+
+}
+
+
+.exam-text{
+
+    color:#6b7280;
+
+}
+
+
+
+/* =========================================
+   PREVIEW RETINA
+========================================= */
+
+.retina-preview{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(
+        auto-fit,
+        minmax(
+            250px,
+            1fr
+        )
+    );
+
+    gap:2rem;
+
+}
+
+
+.retina-card{
+
+    background:white;
+
+    padding:1rem;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 5px 25px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+.retina-card img{
+
+    width:100%;
+
+    border-radius:15px;
+
+}
+
+
+
+/* =========================================
+   RESULTADO IA
+========================================= */
+
+.ai-result{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:2rem;
+
+    box-shadow:
+    0 5px 25px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+.result-title{
+
+    font-size:1.3rem;
+
+    margin-bottom:1.5rem;
+
+}
+
+
+.prediction{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    margin-bottom:1rem;
+
+}
+
+
+.confidence{
+
+    margin-top:1rem;
+
+}
+
+
+.progress{
+
+    width:100%;
+
+    height:12px;
+
+    background:#e5e7eb;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+
+.progress-bar{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:#2563eb;
+
+}
+
+
+
+/* =========================================
+   GRAD CAM
+========================================= */
+
+.gradcam-box{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:2rem;
+
+    box-shadow:
+    0 5px 25px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+.gradcam-image{
+
+    width:100%;
+
+    border-radius:15px;
+
+}
+
+
+
+/* =========================================
+   HISTÓRICO
+========================================= */
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:1rem;
+
+}
+
+
+.history-item{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:1rem;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 5px 15px
+    rgba(
+        0,
+        0,
+        0,
+        .05
+    );
+
+}
+
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media(max-width:768px){
+
+.medico-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+
+.search-form{
+
+    flex-direction:column;
+
+}
+
+
+.patient-card{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+}

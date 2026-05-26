@@ -1,81 +1,32 @@
-from flask import Blueprint
-from flask import render_template
-from flask import redirect
-from flask import url_for
-from flask import flash
+from flask_wtf import FlaskForm
 
-from auth.forms import LoginForm
+from wtforms import StringField
+from wtforms import PasswordField
+from wtforms import SubmitField
 
-
-auth_bp = Blueprint(
-    "auth",
-    __name__
+from wtforms.validators import (
+    DataRequired,
+    Email
 )
 
 
-@auth_bp.route(
-    "/",
-    methods=["GET","POST"]
-)
-def login():
+class LoginForm(FlaskForm):
 
-    form = LoginForm()
+    email = StringField(
+        "Email",
+        validators=[
+            DataRequired(),
+            Email()
+        ]
+    )
 
+    senha = PasswordField(
+        "Senha",
+        validators=[
+            DataRequired()
+        ]
+    )
 
-    if form.validate_on_submit():
-
-        email = form.email.data
-        senha = form.senha.data
-
-
-        # LOGIN TEMPORÁRIO
-
-        if (
-            email=="admin@dris.com"
-            and
-            senha=="123456"
-        ):
-
-            return redirect(
-                url_for(
-                    "admin.dashboard"
-                )
-            )
-
-
-        elif (
-            email=="medico@dris.com"
-            and
-            senha=="123456"
-        ):
-
-            return redirect(
-                url_for(
-                    "medico.dashboard"
-                )
-            )
-
-
-        elif (
-            email=="paciente@dris.com"
-            and
-            senha=="123456"
-        ):
-
-            return redirect(
-                url_for(
-                    "paciente.consulta"
-                )
-            )
-
-
-        flash(
-            "Email ou senha inválidos",
-            "danger"
-        )
-
-
-    return render_template(
-        "auth/login.html",
-        form=form
+    submit = SubmitField(
+        "Entrar"
     )

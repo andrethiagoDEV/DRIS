@@ -1,0 +1,339 @@
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-wrapper{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:2rem;
+
+    background:
+    linear-gradient(
+        135deg,
+        #f5f7fb,
+        #eef2ff
+    );
+
+}
+
+
+
+/* =========================================
+   BOX
+========================================= */
+
+.login-box{
+
+    width:100%;
+
+    max-width:450px;
+
+    animation:fadeUp .6s ease;
+
+}
+
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.login-header{
+
+    text-align:center;
+
+    margin-bottom:2rem;
+
+}
+
+
+.login-icone{
+
+    width:80px;
+
+    height:80px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:2rem;
+
+    background:#2563eb;
+
+    color:white;
+
+    margin-bottom:1rem;
+
+    box-shadow:
+    0 10px 30px
+    rgba(
+        37,
+        99,
+        235,
+        .3
+    );
+
+}
+
+
+.login-titulo{
+
+    font-family:
+    'DM Serif Display',
+    serif;
+
+    font-size:2.5rem;
+
+    margin-bottom:.5rem;
+
+}
+
+
+.login-subtitulo{
+
+    color:#6b7280;
+
+    font-size:.95rem;
+
+}
+
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.login-card{
+
+    background:white;
+
+    padding:2rem;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 15px 35px
+    rgba(
+        0,
+        0,
+        0,
+        .06
+    );
+
+}
+
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.login-form{
+
+    margin-top:1rem;
+
+}
+
+
+.form-group{
+
+    margin-bottom:1.3rem;
+
+}
+
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:.5rem;
+
+    font-weight:600;
+
+}
+
+
+.form-group input{
+
+    width:100%;
+
+    padding:
+
+    1rem
+    1rem;
+
+    border:
+    1px solid
+    #d1d5db;
+
+    border-radius:12px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+
+.form-group input:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:
+    0 0 0 4px
+    rgba(
+        37,
+        99,
+        235,
+        .15
+    );
+
+}
+
+
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.btn-login{
+
+    width:100%;
+
+    padding:1rem;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.btn-login:hover{
+
+    transform:
+    translateY(-2px);
+
+    box-shadow:
+    0 10px 20px
+    rgba(
+        37,
+        99,
+        235,
+        .3
+    );
+
+}
+
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.login-rodape{
+
+    margin-top:1.5rem;
+
+    text-align:center;
+
+    color:#6b7280;
+
+}
+
+
+.login-rodape a{
+
+    color:#2563eb;
+
+    font-weight:600;
+
+}
+
+
+
+/* =========================================
+   ANIMAÇÃO
+========================================= */
+
+@keyframes fadeUp{
+
+from{
+
+    opacity:0;
+
+    transform:
+    translateY(
+        25px
+    );
+
+}
+
+to{
+
+    opacity:1;
+
+    transform:
+    translateY(
+        0
+    );
+
+}
+
+}
+
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media(max-width:500px){
+
+.login-box{
+
+    max-width:100%;
+
+}
+
+
+.login-card{
+
+    padding:1.5rem;
+
+}
+
+
+.login-titulo{
+
+    font-size:2rem;
+
+}
+
+}
